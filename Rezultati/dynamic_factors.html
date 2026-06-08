@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinamički faktori — Weighted PageRank</title>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #222; }
+nav {
+  background: #1F4E79; padding: 14px 32px; display: flex; gap: 24px;
+  position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px #0003;
+}
+nav a {
+  color: #fff; text-decoration: none; font-size: 15px; font-weight: 500;
+  padding: 6px 14px; border-radius: 6px; transition: background .2s;
+}
+nav a:hover { background: #2E75B6; }
+.page { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+h1 { font-size: 2rem; color: #1F4E79; margin-bottom: 8px; }
+h2 { font-size: 1.3rem; color: #2E75B6; margin: 32px 0 12px; }
+.subtitle { color: #666; font-size: 15px; margin-bottom: 28px; }
+.card {
+  background: #fff; border-radius: 12px; padding: 24px;
+  box-shadow: 0 2px 12px #0001; margin-bottom: 28px;
+}
+.chart-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  background: #1F4E79; color: #fff; padding: 10px 14px;
+  text-align: left; font-weight: 600;
+}
+td { padding: 9px 14px; border-bottom: 1px solid #eee; }
+tr:nth-child(even) td { background: #EBF3FB; }
+tr:hover td { background: #D6E4F0; }
+.badge {
+  display: inline-block; padding: 2px 10px; border-radius: 12px;
+  font-size: 12px; font-weight: 700;
+}
+.badge-gain { background: #d4edda; color: #155724; }
+.badge-drop { background: #f8d7da; color: #721c24; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat-box { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px #0001; text-align: center; }
+.stat-box .val { font-size: 2rem; font-weight: 700; color: #1F4E79; }
+.stat-box .lbl { font-size: 13px; color: #888; margin-top: 4px; }
+</style>
+
+</head>
+<body>
+
+<nav>
+  <a href="index.html">🏠 Početna</a>
+  <a href="rankings.html">📊 Rangiranje</a>
+  <a href="rank_shifts.html">🔀 Promene ranga</a>
+  <a href="dynamic_factors.html">⚡ Dinamički faktori</a>
+  <a href="categories.html">📁 Kategorije</a>
+</nav>
+
+<div class="page">
+
+<h1>⚡ Dinamički faktori</h1>
+<p class="subtitle">Analiza komponenti koje grade DynamicScore — klikovi, vreme i sezonski boost</p>
+
+<div class="card">
+  <h2>Bubble chart — Klikovi vs Vreme (veličina = DynamicScore)</h2>
+  <p style="font-size:13px;color:#666;margin-bottom:16px">
+    Svaki krug predstavlja jednu stranicu. Veći krug = veći DynamicScore. Boja = SeasonalBoost.
+  </p>
+  <div class="chart-wrap">
+    <div id="chart_bubble" style="height:480px"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Bar chart — DynamicScore po stranicama (top 20)</h2>
+  <div class="chart-wrap">
+    <div id="chart_scores" style="height:420px"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Tabela dinamičkih faktora — top 15</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Stranica</th><th>Klikovi</th>
+        <th>Vreme</th><th>Sez. boost</th>
+        <th>DynScore</th><th>DynWPR</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td>All products</td>
+          <td>7903</td>
+          <td>29.0s</td>
+          <td style="color:#666;font-weight:400">1.00×</td>
+          <td>0.4792</td>
+          <td><strong style="color:#59A14F">0.10928</strong></td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td>Books</td>
+          <td>3552</td>
+          <td>178.0s</td>
+          <td style="color:#666;font-weight:400">1.00×</td>
+          <td>0.4728</td>
+          <td><strong style="color:#59A14F">0.09247</strong></td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td>Fantasy</td>
+          <td>9493</td>
+          <td>80.3s</td>
+          <td style="color:#155724;font-weight:700">1.80×</td>
+          <td>0.6751</td>
+          <td><strong style="color:#59A14F">0.03021</strong></td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td>Mystery</td>
+          <td>7848</td>
+          <td>62.5s</td>
+          <td style="color:#155724;font-weight:700">2.00×</td>
+          <td>0.6131</td>
+          <td><strong style="color:#59A14F">0.02921</strong></td>
+        </tr>
+        <tr>
+          <td><strong>5</strong></td>
+          <td>Fiction</td>
+          <td>5883</td>
+          <td>113.1s</td>
+          <td style="color:#155724;font-weight:700">1.70×</td>
+          <td>0.5623</td>
+          <td><strong style="color:#59A14F">0.02679</strong></td>
+        </tr>
+        <tr>
+          <td><strong>6</strong></td>
+          <td>Romance</td>
+          <td>7540</td>
+          <td>92.6s</td>
+          <td style="color:#155724;font-weight:700">1.40×</td>
+          <td>0.5736</td>
+          <td><strong style="color:#59A14F">0.02567</strong></td>
+        </tr>
+        <tr>
+          <td><strong>7</strong></td>
+          <td>Horror</td>
+          <td>5758</td>
+          <td>133.9s</td>
+          <td style="color:#155724;font-weight:700">1.20×</td>
+          <td>0.5298</td>
+          <td><strong style="color:#59A14F">0.02371</strong></td>
+        </tr>
+        <tr>
+          <td><strong>8</strong></td>
+          <td>Thriller</td>
+          <td>5762</td>
+          <td>99.1s</td>
+          <td style="color:#155724;font-weight:700">1.50×</td>
+          <td>0.5226</td>
+          <td><strong style="color:#59A14F">0.02339</strong></td>
+        </tr>
+        <tr>
+          <td><strong>9</strong></td>
+          <td>Science Fiction</td>
+          <td>5955</td>
+          <td>80.0s</td>
+          <td style="color:#155724;font-weight:700">1.60×</td>
+          <td>0.5195</td>
+          <td><strong style="color:#59A14F">0.02325</strong></td>
+        </tr>
+        <tr>
+          <td><strong>10</strong></td>
+          <td>Crime</td>
+          <td>6219</td>
+          <td>124.9s</td>
+          <td style="color:#666;font-weight:400">1.00×</td>
+          <td>0.5178</td>
+          <td><strong style="color:#59A14F">0.02317</strong></td>
+        </tr>
+        <tr>
+          <td><strong>11</strong></td>
+          <td>Young Adult</td>
+          <td>5937</td>
+          <td>60.0s</td>
+          <td style="color:#155724;font-weight:700">1.30×</td>
+          <td>0.4673</td>
+          <td><strong style="color:#59A14F">0.02225</strong></td>
+        </tr>
+        <tr>
+          <td><strong>12</strong></td>
+          <td>Sports and Games</td>
+          <td>4698</td>
+          <td>125.5s</td>
+          <td style="color:#666;font-weight:400">1.00×</td>
+          <td>0.4602</td>
+          <td><strong style="color:#59A14F">0.02060</strong></td>
+        </tr>
+        <tr>
+          <td><strong>13</strong></td>
+          <td>Parenting</td>
+          <td>4348</td>
+          <td>135.8s</td>
+          <td style="color:#666;font-weight:400">1.00×</td>
+          <td>0.4580</td>
+          <td><strong style="color:#59A14F">0.02050</strong></td>
+        </tr>
+        <tr>
+          <td><strong>14</strong></td>
+          <td>Food and Drink</td>
+          <td>5679</td>
+          <td>85.2s</td>
+          <td style="color:#666;font-weight:400">1.00×</td>
+          <td>0.4544</td>
+          <td><strong style="color:#59A14F">0.02034</strong></td>
+        </tr>
+        <tr>
+          <td><strong>15</strong></td>
+          <td>Self Help</td>
+          <td>5501</td>
+          <td>90.6s</td>
+          <td style="color:#666;font-weight:400">1.00×</td>
+          <td>0.4535</td>
+          <td><strong style="color:#59A14F">0.02029</strong></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<script>
+const d = {"labels": ["All products", "Books", "Fantasy", "Mystery", "Fiction", "Romance", "Horror", "Thriller", "Science Fiction", "Crime", "Young Adult", "Sports and Games", "Parenting", "Food and Drink", "Self Help", "Historical Fiction", "New Adult", "Business", "History", "Short Stories"], "clicks": [7903, 3552, 9493, 7848, 5883, 7540, 5758, 5762, 5955, 6219, 5937, 4698, 4348, 5679, 5501, 4322, 4664, 3500, 3035, 3892], "times": [29.0, 178.0, 80.3, 62.5, 113.1, 92.6, 133.9, 99.1, 80.0, 124.9, 60.0, 125.5, 135.8, 85.2, 90.6, 89.3, 96.5, 95.0, 105.2, 92.7], "boosts": [1.0, 1.0, 1.8, 2.0, 1.7, 1.4, 1.2, 1.5, 1.6, 1.0, 1.3, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "scores": [0.479171, 0.472803, 0.675063, 0.613092, 0.562292, 0.573572, 0.529787, 0.522592, 0.519453, 0.517798, 0.46728, 0.460211, 0.457989, 0.454445, 0.45346, 0.40705, 0.427847, 0.381654, 0.374862, 0.394203], "dynwpr": [0.10927677, 0.09247051, 0.03021232, 0.02920782, 0.02679088, 0.02567012, 0.02371052, 0.02338851, 0.02324802, 0.02317398, 0.02224808, 0.02059667, 0.02049723, 0.02033861, 0.02029452, 0.01939319, 0.01914823, 0.01816396, 0.01785405, 0.01764251]};
+
+// Bubble chart
+Plotly.newPlot('chart_bubble', [{
+  type: 'scatter', mode: 'markers+text',
+  x: d.clicks, y: d.times,
+  text: d.labels,
+  textposition: 'top center',
+  textfont: { size: 10 },
+  marker: {
+    size: d.scores.map(s => s * 80),
+    color: d.boosts,
+    colorscale: 'YlOrRd',
+    showscale: true,
+    colorbar: { title: 'Seasonal<br>Boost', thickness: 14 },
+    line: { color: '#fff', width: 1.5 }
+  },
+  customdata: d.labels.map((l,i) => [d.boosts[i], d.scores[i]]),
+  hovertemplate: '<b>%{text}</b><br>Klikovi: %{x}<br>Vreme: %{y}s<br>Boost: %{customdata[0]:.2f}x<br>DynScore: %{customdata[1]:.4f}<extra></extra>'
+}], {
+  xaxis: { title: 'Broj klikova' },
+  yaxis: { title: 'Prosečno vreme (s)' },
+  plot_bgcolor: '#fafafa', paper_bgcolor: '#fff',
+  margin: { t: 20, b: 60, l: 70, r: 100 }
+}, {responsive: true});
+
+// Bar chart DynamicScore
+const barColors = d.boosts.map(b => b > 1.0 ? '#F28E2B' : '#4E79A7');
+Plotly.newPlot('chart_scores', [{
+  type: 'bar', x: d.labels, y: d.scores,
+  marker: { color: barColors },
+  hovertemplate: '<b>%{x}</b><br>DynScore: %{y:.4f}<extra></extra>'
+}], {
+  xaxis: { tickangle: -35, tickfont: { size: 11 } },
+  yaxis: { title: 'DynamicScore' },
+  plot_bgcolor: '#fafafa', paper_bgcolor: '#fff',
+  margin: { t: 20, b: 130, l: 60, r: 20 },
+  annotations: [{
+    text: '🟠 Narandžasto = ima sezonski boost | 🔵 Plavo = nema boosta',
+    xref: 'paper', yref: 'paper', x: 0.5, y: -0.38,
+    showarrow: false, font: { size: 12, color: '#666' }
+  }]
+}, {responsive: true});
+</script>
+
+</div>
+</body>
+</html>

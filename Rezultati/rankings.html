@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rangiranje — Weighted PageRank</title>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #222; }
+nav {
+  background: #1F4E79; padding: 14px 32px; display: flex; gap: 24px;
+  position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px #0003;
+}
+nav a {
+  color: #fff; text-decoration: none; font-size: 15px; font-weight: 500;
+  padding: 6px 14px; border-radius: 6px; transition: background .2s;
+}
+nav a:hover { background: #2E75B6; }
+.page { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+h1 { font-size: 2rem; color: #1F4E79; margin-bottom: 8px; }
+h2 { font-size: 1.3rem; color: #2E75B6; margin: 32px 0 12px; }
+.subtitle { color: #666; font-size: 15px; margin-bottom: 28px; }
+.card {
+  background: #fff; border-radius: 12px; padding: 24px;
+  box-shadow: 0 2px 12px #0001; margin-bottom: 28px;
+}
+.chart-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  background: #1F4E79; color: #fff; padding: 10px 14px;
+  text-align: left; font-weight: 600;
+}
+td { padding: 9px 14px; border-bottom: 1px solid #eee; }
+tr:nth-child(even) td { background: #EBF3FB; }
+tr:hover td { background: #D6E4F0; }
+.badge {
+  display: inline-block; padding: 2px 10px; border-radius: 12px;
+  font-size: 12px; font-weight: 700;
+}
+.badge-gain { background: #d4edda; color: #155724; }
+.badge-drop { background: #f8d7da; color: #721c24; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat-box { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px #0001; text-align: center; }
+.stat-box .val { font-size: 2rem; font-weight: 700; color: #1F4E79; }
+.stat-box .lbl { font-size: 13px; color: #888; margin-top: 4px; }
+</style>
+
+</head>
+<body>
+
+<nav>
+  <a href="index.html">🏠 Početna</a>
+  <a href="rankings.html">📊 Rangiranje</a>
+  <a href="rank_shifts.html">🔀 Promene ranga</a>
+  <a href="dynamic_factors.html">⚡ Dinamički faktori</a>
+  <a href="categories.html">📁 Kategorije</a>
+</nav>
+
+<div class="page">
+
+<h1>📊 Trojni prikaz rangiranja</h1>
+<p class="subtitle">Poređenje Standard PR, Static WPR i Dynamic WPR za top 15 stranica</p>
+
+<div class="card">
+  <h2>Grupisani bar chart — top 15 stranica</h2>
+  <div class="chart-wrap">
+    <div id="chart_rankings" style="height:520px"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Tabela rezultata</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Stranica</th><th>Kategorija</th>
+        <th>Std PR</th><th>Rk</th>
+        <th>Static WPR</th><th>Rk</th>
+        <th>Dynamic WPR</th><th>Rk</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td>All products</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Hub</span></td>
+          <td>0.04495</td>
+          <td style="color:#888">1</td>
+          <td>0.08317</td>
+          <td style="color:#888">1</td>
+          <td><strong style="color:#59A14F">0.10928</strong></td>
+          <td style="color:#888">1</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td>Books</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Product</span></td>
+          <td>0.03750</td>
+          <td style="color:#888">2</td>
+          <td>0.07132</td>
+          <td style="color:#888">2</td>
+          <td><strong style="color:#59A14F">0.09247</strong></td>
+          <td style="color:#888">2</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td>Fantasy</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Fantasy</span></td>
+          <td>0.01700</td>
+          <td style="color:#888">10</td>
+          <td>0.01632</td>
+          <td style="color:#888">10</td>
+          <td><strong style="color:#59A14F">0.03021</strong></td>
+          <td style="color:#888">3</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td>Mystery</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Mystery</span></td>
+          <td>0.01764</td>
+          <td style="color:#888">6</td>
+          <td>0.01737</td>
+          <td style="color:#888">5</td>
+          <td><strong style="color:#59A14F">0.02921</strong></td>
+          <td style="color:#888">4</td>
+        </tr>
+        <tr>
+          <td><strong>5</strong></td>
+          <td>Fiction</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Fiction</span></td>
+          <td>0.01792</td>
+          <td style="color:#888">5</td>
+          <td>0.01738</td>
+          <td style="color:#888">3</td>
+          <td><strong style="color:#59A14F">0.02679</strong></td>
+          <td style="color:#888">5</td>
+        </tr>
+        <tr>
+          <td><strong>6</strong></td>
+          <td>Romance</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Romance</span></td>
+          <td>0.01700</td>
+          <td style="color:#888">11</td>
+          <td>0.01632</td>
+          <td style="color:#888">11</td>
+          <td><strong style="color:#59A14F">0.02567</strong></td>
+          <td style="color:#888">6</td>
+        </tr>
+        <tr>
+          <td><strong>7</strong></td>
+          <td>Horror</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Horror</span></td>
+          <td>0.01700</td>
+          <td style="color:#888">12</td>
+          <td>0.01632</td>
+          <td style="color:#888">12</td>
+          <td><strong style="color:#59A14F">0.02371</strong></td>
+          <td style="color:#888">7</td>
+        </tr>
+        <tr>
+          <td><strong>8</strong></td>
+          <td>Thriller</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Thriller</span></td>
+          <td>0.01700</td>
+          <td style="color:#888">13</td>
+          <td>0.01632</td>
+          <td style="color:#888">13</td>
+          <td><strong style="color:#59A14F">0.02339</strong></td>
+          <td style="color:#888">8</td>
+        </tr>
+        <tr>
+          <td><strong>9</strong></td>
+          <td>Science Fiction</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Science Fiction</span></td>
+          <td>0.01700</td>
+          <td style="color:#888">14</td>
+          <td>0.01632</td>
+          <td style="color:#888">14</td>
+          <td><strong style="color:#59A14F">0.02325</strong></td>
+          <td style="color:#888">9</td>
+        </tr>
+        <tr>
+          <td><strong>10</strong></td>
+          <td>Crime</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Crime</span></td>
+          <td>0.01700</td>
+          <td style="color:#888">15</td>
+          <td>0.01632</td>
+          <td style="color:#888">15</td>
+          <td><strong style="color:#59A14F">0.02317</strong></td>
+          <td style="color:#888">10</td>
+        </tr>
+        <tr>
+          <td><strong>11</strong></td>
+          <td>Young Adult</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Young Adult</span></td>
+          <td>0.01736</td>
+          <td style="color:#888">8</td>
+          <td>0.01736</td>
+          <td style="color:#888">8</td>
+          <td><strong style="color:#59A14F">0.02225</strong></td>
+          <td style="color:#888">11</td>
+        </tr>
+        <tr>
+          <td><strong>12</strong></td>
+          <td>Sports and Games</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Sports And Games</span></td>
+          <td>0.01700</td>
+          <td style="color:#888">16</td>
+          <td>0.01632</td>
+          <td style="color:#888">16</td>
+          <td><strong style="color:#59A14F">0.02060</strong></td>
+          <td style="color:#888">12</td>
+        </tr>
+        <tr>
+          <td><strong>13</strong></td>
+          <td>Parenting</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Parenting</span></td>
+          <td>0.01700</td>
+          <td style="color:#888">17</td>
+          <td>0.01632</td>
+          <td style="color:#888">17</td>
+          <td><strong style="color:#59A14F">0.02050</strong></td>
+          <td style="color:#888">13</td>
+        </tr>
+        <tr>
+          <td><strong>14</strong></td>
+          <td>Food and Drink</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Food And Drink</span></td>
+          <td>0.01700</td>
+          <td style="color:#888">18</td>
+          <td>0.01632</td>
+          <td style="color:#888">18</td>
+          <td><strong style="color:#59A14F">0.02034</strong></td>
+          <td style="color:#888">14</td>
+        </tr>
+        <tr>
+          <td><strong>15</strong></td>
+          <td>Self Help</td>
+          <td><span style="background:#EBF3FB;padding:2px 8px;border-radius:6px;font-size:12px">Self Help</span></td>
+          <td>0.01700</td>
+          <td style="color:#888">19</td>
+          <td>0.01632</td>
+          <td style="color:#888">19</td>
+          <td><strong style="color:#59A14F">0.02029</strong></td>
+          <td style="color:#888">15</td>
+        </tr></tbody>
+  </table>
+</div>
+
+<script>
+const d = {"labels": ["All products", "Books", "Fantasy", "Mystery", "Fiction", "Romance", "Horror", "Thriller", "Science Fiction", "Crime", "Young Adult", "Sports and Games", "Parenting", "Food and Drink", "Self Help"], "std": [0.0449527, 0.03750487, 0.01700357, 0.0176355, 0.01792419, 0.01700357, 0.01700357, 0.01700357, 0.01700357, 0.01700357, 0.01736003, 0.01700357, 0.01700357, 0.01700357, 0.01700357], "wpr": [0.08316727, 0.07132439, 0.01632132, 0.01737356, 0.0173756, 0.01632132, 0.01632132, 0.01632132, 0.01632132, 0.01632132, 0.01736325, 0.01632132, 0.01632132, 0.01632132, 0.01632132], "dyn": [0.10927677, 0.09247051, 0.03021232, 0.02920782, 0.02679088, 0.02567012, 0.02371052, 0.02338851, 0.02324802, 0.02317398, 0.02224808, 0.02059667, 0.02049723, 0.02033861, 0.02029452], "col_std": "#4E79A7", "col_wpr": "#F28E2B", "col_dyn": "#59A14F"};
+const traces = [
+  { name: 'Standard PR',  x: d.labels, y: d.std, type: 'bar', marker: { color: d.col_std } },
+  { name: 'Static WPR',   x: d.labels, y: d.wpr, type: 'bar', marker: { color: d.col_wpr } },
+  { name: 'Dynamic WPR',  x: d.labels, y: d.dyn, type: 'bar', marker: { color: d.col_dyn } },
+];
+Plotly.newPlot('chart_rankings', traces, {
+  barmode: 'group',
+  xaxis: { tickangle: -35, tickfont: { size: 11 } },
+  yaxis: { title: 'PageRank skor' },
+  legend: { orientation: 'h', y: 1.12 },
+  plot_bgcolor: '#fafafa',
+  paper_bgcolor: '#fff',
+  margin: { t: 40, b: 140, l: 60, r: 20 }
+}, {responsive: true});
+</script>
+
+</div>
+</body>
+</html>
