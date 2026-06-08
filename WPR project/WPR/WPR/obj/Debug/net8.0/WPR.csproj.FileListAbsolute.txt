@@ -1,0 +1,17 @@
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\bin\Debug\net8.0\WeightedPageRank.exe
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\bin\Debug\net8.0\WeightedPageRank.deps.json
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\bin\Debug\net8.0\WeightedPageRank.runtimeconfig.json
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\bin\Debug\net8.0\WeightedPageRank.dll
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\bin\Debug\net8.0\WeightedPageRank.pdb
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\obj\Debug\net8.0\WPR.GeneratedMSBuildEditorConfig.editorconfig
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\obj\Debug\net8.0\WPR.AssemblyInfoInputs.cache
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\obj\Debug\net8.0\WPR.AssemblyInfo.cs
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\obj\Debug\net8.0\WPR.csproj.CoreCompileInputs.cache
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\obj\Debug\net8.0\WeightedPageRank.dll
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\obj\Debug\net8.0\refint\WeightedPageRank.dll
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\obj\Debug\net8.0\WeightedPageRank.pdb
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\obj\Debug\net8.0\WPR.genruntimeconfig.cache
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\obj\Debug\net8.0\ref\WeightedPageRank.dll
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\bin\Debug\net8.0\HtmlAgilityPack.dll
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\obj\Debug\net8.0\WPR.csproj.AssemblyReference.cache
+C:\FAX\MASTER\Web mining\WPR project\WPR\WPR\obj\Debug\net8.0\WPR.csproj.Up2Date

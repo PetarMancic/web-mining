@@ -1,0 +1,121 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\FAX\\MASTER\\Web mining\\WPR project\\WPR\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{831CD95E-8256-433C-8B00-4A974BC4B152}|WPR\\WPR.csproj|c:\\fax\\master\\web mining\\wpr project\\wpr\\wpr\\engine\\pagerankengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{831CD95E-8256-433C-8B00-4A974BC4B152}|WPR\\WPR.csproj|solutionrelative:wpr\\engine\\pagerankengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{831CD95E-8256-433C-8B00-4A974BC4B152}|WPR\\WPR.csproj|c:\\fax\\master\\web mining\\wpr project\\wpr\\wpr\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{831CD95E-8256-433C-8B00-4A974BC4B152}|WPR\\WPR.csproj|solutionrelative:wpr\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{831CD95E-8256-433C-8B00-4A974BC4B152}|WPR\\WPR.csproj|c:\\fax\\master\\web mining\\wpr project\\wpr\\wpr\\services\\scraperservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{831CD95E-8256-433C-8B00-4A974BC4B152}|WPR\\WPR.csproj|solutionrelative:wpr\\services\\scraperservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{831CD95E-8256-433C-8B00-4A974BC4B152}|WPR\\WPR.csproj|c:\\fax\\master\\web mining\\wpr project\\wpr\\wpr\\models\\graphmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{831CD95E-8256-433C-8B00-4A974BC4B152}|WPR\\WPR.csproj|solutionrelative:wpr\\models\\graphmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{831CD95E-8256-433C-8B00-4A974BC4B152}|WPR\\WPR.csproj|c:\\fax\\master\\web mining\\wpr project\\wpr\\wpr\\services\\simulationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{831CD95E-8256-433C-8B00-4A974BC4B152}|WPR\\WPR.csproj|solutionrelative:wpr\\services\\simulationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 911,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PageRankEngine.cs",
+              "DocumentMoniker": "C:\\FAX\\MASTER\\Web mining\\WPR project\\WPR\\WPR\\Engine\\PageRankEngine.cs",
+              "RelativeDocumentMoniker": "WPR\\Engine\\PageRankEngine.cs",
+              "ToolTip": "C:\\FAX\\MASTER\\Web mining\\WPR project\\WPR\\WPR\\Engine\\PageRankEngine.cs*",
+              "RelativeToolTip": "WPR\\Engine\\PageRankEngine.cs*",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAAAGYAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-10T13:43:45.461Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SimulationService.cs",
+              "DocumentMoniker": "C:\\FAX\\MASTER\\Web mining\\WPR project\\WPR\\WPR\\Services\\SimulationService.cs",
+              "RelativeDocumentMoniker": "WPR\\Services\\SimulationService.cs",
+              "ToolTip": "C:\\FAX\\MASTER\\Web mining\\WPR project\\WPR\\WPR\\Services\\SimulationService.cs",
+              "RelativeToolTip": "WPR\\Services\\SimulationService.cs",
+              "ViewState": "AgIAAGoAAAAAAAAAAIAwwH4AAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-10T13:48:08.576Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ScraperService.cs",
+              "DocumentMoniker": "C:\\FAX\\MASTER\\Web mining\\WPR project\\WPR\\WPR\\Services\\ScraperService.cs",
+              "RelativeDocumentMoniker": "WPR\\Services\\ScraperService.cs",
+              "ToolTip": "C:\\FAX\\MASTER\\Web mining\\WPR project\\WPR\\WPR\\Services\\ScraperService.cs",
+              "RelativeToolTip": "WPR\\Services\\ScraperService.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAjwE4AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-10T13:47:32.157Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\FAX\\MASTER\\Web mining\\WPR project\\WPR\\WPR\\Program.cs",
+              "RelativeDocumentMoniker": "WPR\\Program.cs",
+              "ToolTip": "C:\\FAX\\MASTER\\Web mining\\WPR project\\WPR\\WPR\\Program.cs",
+              "RelativeToolTip": "WPR\\Program.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACoAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-10T12:46:58.105Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GraphModel.cs",
+              "DocumentMoniker": "C:\\FAX\\MASTER\\Web mining\\WPR project\\WPR\\WPR\\Models\\GraphModel.cs",
+              "RelativeDocumentMoniker": "WPR\\Models\\GraphModel.cs",
+              "ToolTip": "C:\\FAX\\MASTER\\Web mining\\WPR project\\WPR\\WPR\\Models\\GraphModel.cs",
+              "RelativeToolTip": "WPR\\Models\\GraphModel.cs",
+              "ViewState": "AgIAAH0AAAAAAAAAAAAIwJkAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-10T12:46:48.858Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

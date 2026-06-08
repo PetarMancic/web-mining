@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "KUTUhrhasrI=",
+  "success": true,
+  "projectFilePath": "C:\\FAX\\MASTER\\Web mining\\WPR project\\WPR\\WPR\\WPR.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\petar\\.nuget\\packages\\htmlagilitypack\\1.12.4\\htmlagilitypack.1.12.4.nupkg.sha512",
+    "C:\\Users\\petar\\.nuget\\packages\\microsoft.net.sdk.compilers.toolset\\9.0.300-preview.0.25177.5\\microsoft.net.sdk.compilers.toolset.9.0.300-preview.0.25177.5.nupkg.sha512"
+  ],
+  "logs": []
+}
